@@ -78,6 +78,12 @@ img{display:block;max-width:100%}
 .res-clear{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:99px}
 .res-desc{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--ink2)}
 .list{display:grid;gap:14px;margin-top:16px}
+.az-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.az-bar button{min-width:0;height:46px;padding:0;border-radius:13px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,35,80,.06);font-size:19px;font-weight:900;color:var(--navy)}
+.az-bar button:active{background:var(--navy);color:#fff}
+.az-h{display:flex;align-items:center;gap:10px;margin:6px 4px -4px;scroll-margin-top:78px}
+.az-h b{font-size:22px;font-weight:900;color:var(--navy);min-width:18px}
+.az-h::after{content:'';flex:1;height:2px;border-radius:2px;background:var(--line)}
 
 /* ---------- Product card ---------- */
 .card{display:flex;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(15,35,80,.06),0 8px 22px rgba(15,35,80,.06)}
@@ -378,7 +384,7 @@ var CM = {}; CATS.forEach(function(c){ CM[c.k] = c; });
 var T = {
  cn:{docTitle:'USANA 健康产品目录', tagline:'用科学守护您和家人的健康', search:'搜索：膝盖、胀气、容易累',
   trust:'连续 8 年 马来西亚 No.1 综合膳食补充品牌', trustSrc:'来源：Euromonitor International，2018–2025',
-  needTitle:'你最想改善什么？', seeAll:'全部 {n} 款', all:'全部产品', allDesc:'慢慢看，找到适合你和家人的营养 😊',
+  needTitle:'你最想改善什么？', seeAll:'全部 {n} 款', all:'全部产品', allDesc:'全部产品按英文名 A–Z 排列，点字母就能直接跳过去 😊',
   unit:'款', clear:'✕ 看全部', searchDesc:'找到 {n} 款相关产品', noResult:'没有找到相关产品', noResultDesc:'没关系，直接问我，我帮你找 👇',
   pricePre:'会员价', ssTag:'订购省', ssCard:'订购省 9 折', ssLong:'选择「订购省」定期配送，在会员价上再享 9 折。', ssTotal:'选订购省只需', details:'查看详情', add:'+ 加入', added:'✓ 已加入', zoom:'🔍 大图',
   suitable:'👤 适合谁', benefits:'✅ 主要功效', ingredients:'🧪 主要成份', usage:'💊 怎么使用',
@@ -394,7 +400,7 @@ var T = {
   msgCartHead:'你好！我想询问以下 USANA 产品：', msgCartEnd:'请问可以帮我了解更多吗？谢谢！'},
  en:{docTitle:'USANA Health Product Catalogue', tagline:'Protecting your family\u2019s health with science', search:'Search: knee, bloating, tired',
   trust:'No.1 Combination Dietary Supplements Brand in Malaysia, 8 years in a row', trustSrc:'Source: Euromonitor International, 2018–2025',
-  needTitle:'What would you like to improve?', seeAll:'All {n}', all:'All Products', allDesc:'Take your time and find the right nutrition for you and your family 😊',
+  needTitle:'What would you like to improve?', seeAll:'All {n}', all:'All Products', allDesc:'All products are sorted A–Z by name. Tap a letter to jump straight there 😊',
   unit:'items', clear:'✕ Show all', searchDesc:'{n} matching products', noResult:'No matching products', noResultDesc:'No worries, ask me and I\u2019ll help you find the right one 👇',
   pricePre:'Member', ssTag:'Subscribe & Save', ssCard:'Subscribe −10%', ssLong:'Choose Subscribe & Save for regular deliveries and get an extra 10% off the member price.', ssTotal:'With Subscribe & Save', details:'Details', add:'+ Add', added:'✓ Added', zoom:'🔍 Zoom',
   suitable:'👤 Suitable for', benefits:'✅ Key benefits', ingredients:'🧪 Key ingredients', usage:'💊 How to use',
@@ -410,7 +416,7 @@ var T = {
   msgCartHead:'Hi! I am interested in the following USANA products:', msgCartEnd:'Could you help me with more details? Thank you!'},
  bm:{docTitle:'Katalog Produk Kesihatan USANA', tagline:'Melindungi kesihatan keluarga anda dengan sains', search:'Cari: lutut, kembung, penat',
   trust:'Jenama Suplemen Diet Kombinasi No.1 di Malaysia, 8 tahun berturut-turut', trustSrc:'Sumber: Euromonitor International, 2018–2025',
-  needTitle:'Apa yang anda ingin perbaiki?', seeAll:'Semua {n}', all:'Semua Produk', allDesc:'Lihat dengan santai dan cari nutrisi yang sesuai untuk anda sekeluarga 😊',
+  needTitle:'Apa yang anda ingin perbaiki?', seeAll:'Semua {n}', all:'Semua Produk', allDesc:'Semua produk disusun A–Z mengikut nama. Tekan huruf untuk terus ke situ 😊',
   unit:'produk', clear:'✕ Semua', searchDesc:'{n} produk berkaitan', noResult:'Tiada produk berkaitan', noResultDesc:'Tak apa, tanya saya, saya bantu carikan 👇',
   pricePre:'Harga Ahli', ssTag:'Langgan & Jimat', ssCard:'Langgan −10%', ssLong:'Pilih Langgan & Jimat untuk penghantaran berkala dan nikmati diskaun tambahan 10% daripada harga ahli.', ssTotal:'Dengan Langgan & Jimat', details:'Butiran', add:'+ Tambah', added:'✓ Ditambah', zoom:'🔍 Besar',
   suitable:'👤 Sesuai untuk', benefits:'✅ Manfaat utama', ingredients:'🧪 Bahan utama', usage:'💊 Cara penggunaan',
@@ -502,10 +508,12 @@ function match(p, q){
     (p.benefitsCn || []).join(' '), (p.benefitsEn || []).join(' '), (p.benefitsBm || []).join(' ')].join(' ').toLowerCase();
   return hay.indexOf(q) >= 0;
 }
+function az(a, b){ return a.name.localeCompare(b.name, 'en', {sensitivity: 'base'}); }
+var PAZ = P.slice().sort(az);
 function currentList(){
-  if (query) return P.filter(function(p){ return match(p, query); });
-  if (cat === 'all') return P;
-  return CM[cat].ids.map(function(id){ return PM[id]; }).filter(Boolean);
+  if (query) return PAZ.filter(function(p){ return match(p, query); });
+  if (cat === 'all') return PAZ;
+  return CM[cat].ids.map(function(id){ return PM[id]; }).filter(Boolean).sort(az);
 }
 
 /* ---------- Render ---------- */
@@ -542,7 +550,16 @@ function render(){
   $('resDesc').hidden = !desc;
   $('resClear').hidden = !showClear;
   $('resClear').textContent = t('clear');
-  if (list.length) $('list').innerHTML = list.map(card).join('');
+  if (list.length && !query && cat === 'all'){
+    var letters = [], html = '', last = '';
+    list.forEach(function(p){
+      var L = p.name.charAt(0).toUpperCase();
+      if (L !== last){ letters.push(L); html += '<div class="az-h" id="az-' + L + '"><b>' + L + '</b></div>'; last = L; }
+      html += card(p);
+    });
+    $('list').innerHTML = '<nav class="az-bar" aria-label="A-Z">' + letters.map(function(L){ return '<button data-act="az" data-l="' + L + '">' + L + '</button>'; }).join('') + '</nav>' + html;
+  }
+  else if (list.length) $('list').innerHTML = list.map(card).join('');
   else $('list').innerHTML = '<div class="empty"><div class="e-ico">🤔</div><b>' + t('noResult') + '</b><p>' + t('noResultDesc') + '</p><button class="btn-wa" data-act="wa-search">' + WAICON + '<span>' + t('ctaBtn') + '</span></button></div>';
   $('cta').hidden = !list.length;
   var needs = document.querySelectorAll('.need');
@@ -805,6 +822,7 @@ document.addEventListener('click', function(e){
     case 'send': sendCart(); break;
     case 'back': goBack(); break;
     case 'top': window.scrollTo({top: 0, behavior: 'smooth'}); break;
+    case 'az': var ah = $('az-' + el.getAttribute('data-l')); if (ah) ah.scrollIntoView({behavior: 'smooth', block: 'start'}); break;
     case 'mb-cat': $('needs').scrollIntoView({behavior: 'smooth', block: 'start'}); break;
     case 'mb-search': window.scrollTo({top: 0, behavior: 'smooth'}); setTimeout(function(){ $('q').focus(); }, 450); break;
   }
