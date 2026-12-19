@@ -156,6 +156,12 @@ footer{padding:22px 20px calc(110px + var(--safe-b));text-align:center;color:var
 .backdrop{position:absolute;inset:0;background:rgba(8,16,34,.58);animation:fade .25s both}
 .sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;height:92vh;height:92dvh;background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.28);animation:up .34s cubic-bezier(.2,.8,.2,1) both}
 .sheet.cart-sheet{height:auto;max-height:88vh;max-height:88dvh}
+.sheet.share-sheet{height:auto;max-height:92vh;max-height:92dvh}
+.qr-box{width:min(272px,74vw);margin:0 auto;padding:8px;background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(11,42,99,.12)}
+.qr-box svg{display:block;width:100%;height:auto}
+.qr-cap{margin:16px 22px 0;text-align:center;font-size:16.5px;font-weight:800;line-height:1.45;color:var(--ink)}
+.qr-for{margin:4px 22px 0;text-align:center;font-size:14px;font-weight:700;line-height:1.4;color:var(--muted)}
+.share-send{display:block;margin:20px auto 4px;width:calc(100% - 40px);max-width:420px;min-height:54px;padding:0 16px;border-radius:99px;background:var(--navy);color:#fff;font-size:clamp(15px,4.6vw,16.5px);font-weight:800;line-height:1.25}
 .handle{flex-shrink:0;width:46px;height:5px;border-radius:99px;background:#d3d9e3;margin:10px auto 6px}
 .sheet-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:28px}
 .x-btn{position:absolute;top:20px;right:22px;z-index:5;width:46px;height:46px;border-radius:99px;background:rgba(10,18,36,.66);color:#fff;font-size:22px;font-weight:700;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -333,6 +339,15 @@ footer{padding:22px 20px calc(110px + var(--safe-b));text-align:center;color:var
   </div>
 </div>
 
+<!-- Share sheet -->
+<div class="layer" id="qLayer">
+  <div class="backdrop" data-act="back"></div>
+  <div class="sheet share-sheet" id="qSheet" role="dialog" aria-modal="true">
+    <div class="handle"></div>
+    <div class="sheet-scroll" id="qScroll"></div>
+  </div>
+</div>
+
 <!-- Lightbox -->
 <div class="lb" id="lb" data-act="back">
   <button class="lb-x" data-act="back" aria-label="Close">✕</button>
@@ -340,6 +355,33 @@ footer{padding:22px 20px calc(110px + var(--safe-b));text-align:center;color:var
   <div class="lb-hint" data-i18n="lbHint">点击任何地方关闭</div>
 </div>
 
+<script>
+/*! QR encoder: lean-qr 2.7.4 — https://github.com/davidje13/lean-qr
+MIT License
+
+Copyright (c) 2021-2025 David Evans
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+(()=>{var oe=Object.defineProperty;var S=Object.getOwnPropertySymbols;var Q=Object.prototype.hasOwnProperty,j=Object.prototype.propertyIsEnumerable;var O=(e,t,s)=>t in e?oe(e,t,{enumerable:!0,configurable:!0,writable:!0,value:s}):e[t]=s,B=(e,t)=>{for(var s in t||(t={}))Q.call(t,s)&&O(e,s,t[s]);if(S)for(var s of S(t))j.call(t,s)&&O(e,s,t[s]);return e};var y=(e,t)=>{var s={};for(var n in e)Q.call(e,n)&&t.indexOf(n)<0&&(s[n]=e[n]);if(e!=null&&S)for(var n of S(e))t.indexOf(n)<0&&j.call(e,n)&&(s[n]=e[n]);return s};var le=[.2,.375,.5555555555555556,.6666666666666666],he=(e,t)=>s=>{let n=4*e+s-4,o="*-04-39?2$%%$%%'$%''%'''%')(%'))%(++'(++'(+.'+-.',/3',33)-/5)-43).36)058*18<+37<+4:<,4:E,5<A-7>C/8@F/:EH/<EK0=FM1?IP2@KS3BNV4DPY5FS\\6HV_6IXb7K[e8N^i9Pam;Rdp<Tgt".charCodeAt(n)-35,l=n>8?o:1,r=t/l|0,h=t%l,i=l-h,f=n>8?r*le[s]+(e>5)&-2:o,a=r-f;return{t:i*a+h*a+h,o:[[i,a],[h,a+1]],i:f}},G={min:0,L:0,M:1,Q:2,H:3,max:3},v=e=>new Uint8Array(e),A=e=>{let t=new Error(`lean-qr error ${e}`);throw t.code=e,t},V=e=>"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:".indexOf(e),H=e=>e.charCodeAt(0),J=(...e)=>(t,s)=>e.forEach(n=>n(t,s)),W=e=>t=>{t.eci!==e&&(t.push(7,4),e<128?t.push(e,8):e<16384?t.push(32768|e,16):t.push(12582912|e,24),t.eci=e)},R=e=>(t,s)=>{t.push(4,4),t.push(e.length,8+8*(s>9)),e.forEach(n=>t.push(n,8))},_=(e,t,s,n,o=(r,h)=>s(r.length,h),l=n?r=>J(W(n),e(r)):e)=>(l.test=t,l.l=s,l.est=o,l.eci=n&&[n],l),Z=_(e=>(t,s)=>{t.push(1,4),t.push(e.length,10+2*(s>26)+2*(s>9));let n=0;for(;n<e.length-2;n+=3)t.push(+e.slice(n,n+3),10);n<e.length-1?t.push(+e.slice(n),7):n<e.length&&t.push(+e[n],4)},e=>/[0-9]/.test(e),(e,t)=>14+2*(t>26)+2*(t>9)+10*e/3),ee=_(e=>(t,s)=>{t.push(2,4),t.push(e.length,9+2*(s>26)+2*(s>9));let n=0;for(;n<e.length-1;n+=2)t.push(45*V(e[n])+V(e[n+1]),11);n<e.length&&t.push(V(e[n]),6)},e=>V(e)>=0,(e,t)=>13+2*(t>26)+2*(t>9)+5.5*e),K=_(e=>R([...e].map(H)),e=>H(e)<128,(e,t)=>12+8*(t>9)+8*e);K._=!0,K.u=!0;var U=_(K,e=>H(e)<256,K.l,3);U._=!0;var k=new TextEncoder,T=_(e=>R(k.encode(e)),()=>1,0,26,(e,t)=>12+8*(t>9)+8*k.encode(e).length);T._=!0;var N=()=>{let e=new Map,t=new TextDecoder("sjis"),s=v(2);for(let n=0;n<7973;++n)s[0]=n/192+129+64*(n>5951),s[1]=n%192+64,e.set(t.decode(s),n);return e.delete("\uFFFD"),N=()=>e,e},X=_(e=>(t,s)=>{t.push(8,4),t.push(e.length,8+2*(s>26)+2*(s>9));for(let n of e)t.push(N().get(n),13)},e=>N().has(e),(e,t)=>12+2*(t>26)+2*(t>9)+13*e);X._=!0;var te=[Z,ee,K,U,X,T],ie={auto:(e,{modes:t=te}={})=>(s,n)=>{var a;let o=t.map((c,p)=>{let g=new Map,d=(u,m)=>(g.has(u)||g.set(u,m(u,n)),g.get(u));return{m:c,h:1<<p,C:c.est("",n),S:c.l?(u,m)=>d(m-u,c.l):(u,m)=>d(e.slice(u,m),c.est)}}),l=[{v:0}],r=0,h=0,i=-1;for(let c of[...e,""]){let p=0;if(c)for(let g of o)g.m.test(c)&&(p|=g.h);if(!c||p!==i){if(i!==-1){let g=new Set(l.map(u=>u.D)),d=[];for(let{m:u,C:m,S:C,h:E}of o)if(i&E){let D=C(r,h);for(let w of(a=u.eci)!=null?a:g)if(!u.u||!w){let x;for(let I of l)if(I.D===w||u.eci){let $=I.m===u&&I.D===w,b=$?I.V:I,Y=u._&&$?I.v+D-m:b.v+12*(b.D!==w)+($?C($?I.$:r,h):D);(!x||Y<x.v)&&(x={$:$?I.$:r,V:b,m:u,D:w,A:h,v:Y})}x&&d.push(x)}}l=d}i=p,r=h}h+=c.length}l.length||A(5);let f=[];for(let c=l.reduce((p,g)=>g.v<p.v?g:p);c.m;c=c.V)f.push(c.m(e.slice(c.$,c.A)));f.reverse().forEach(c=>c(s,n))},multi:J,eci:W,bytes:R,numeric:Z,alphaNumeric:ee,ascii:K,iso8859_1:U,shift_jis:X,utf8:T},fe=()=>({F:v(2956),I:0,push(e,t){for(let s=t,n=8-(7&this.I);s>0;s-=n,n=8)this.F[this.I>>3]|=e<<n>>s,this.I+=s<n?s:n}}),M=(e,t=e*e,s=v(t))=>({size:e,K:s,get:(n,o)=>n>=0&&n<e&&!!(1&s[o*e+n]),toString({on:n="##",off:o="  ",lf:l=`
+`,pad:r=4,padX:h=r,padY:i=r}={}){let f="";for(let a=-i;a<e+i;++a){for(let c=-h;c<e+h;++c)f+=this.get(c,a)?n:o;f+=l}return f},toImageData(n,{on:o=[0,0,0],off:l=[0,0,0,0],pad:r=4,padX:h=r,padY:i=r}={}){let f=e+2*h,a=e+2*i,c=n.createImageData(f,a),p=new Uint32Array(c.data.buffer);c.data.set([...o,255]);let g=p[0];c.data.set([...l,255]);let d=p[0];for(let u=0;u<a;++u)for(let m=0;m<f;++m)p[u*f+m]=this.get(m-h,u-i)?g:d;return c},toCanvas(n,o){let l=n.getContext("2d"),r=this.toImageData(l,o);n.width=r.width,n.height=r.height,l.putImageData(r,0,0)},toDataURL(r={}){var h=r,{type:n="image/png",scale:o=1}=h,l=y(h,["type","scale"]);let i=document.createElement("canvas"),f=i.getContext("2d"),a=this.toImageData(f,l);return i.width=a.width*o,i.height=a.height*o,f.putImageData(a,0,0),f.imageSmoothingEnabled=!1,f.globalCompositeOperation="copy",f.drawImage(i,0,0,a.width,a.height,0,0,i.width,i.height),i.toDataURL(n,1)}}),z=[(e,t)=>1&(e^t),(e,t)=>1&t,e=>e%3,(e,t)=>(e+t)%3,(e,t)=>1&(e/3^t>>1),(e,t)=>(e&t&1)+e*t%3,(e,t)=>(e&t)+e*t%3&1,(e,t)=>(e^t)+e*t%3&1],F=v(511);for(let e=0,t=1;e<255;t=2*t^285*(t>127))F[F[t+255]=e++]=t;var ne=e=>F[e%255],se=e=>F[e+255],ae=(e,t)=>{let s=v(e.length+t.length-1);for(let n=0;n<e.length;++n)for(let o=0;o<t.length;++o)s[n+o]^=ne(e[n]+t[o]);return s.map(se)},ce=(e,t)=>{let s=v(e.length+t.length-1);s.set(e,0);for(let n=0;n<e.length;++n)if(s[n]){let o=se(s[n]);for(let l=0;l<t.length;++l)s[n+l]^=ne(t[l]+o)}return s.slice(e.length)},P=[[0],[0,0]];for(let e=1;e<30;++e)P.push(ae(P[e],[0,e]));var ue=(e,t)=>{let s=[[],[]],n=0,o=0;for(let[r,h]of t.o)for(let i=0;i<r;++i,n+=h){let f=e.slice(n,n+h);s[0].push(f),s[1].push(ce(f,P[t.i])),o+=h+t.i}let l=v(o);o=0;for(let r of s)for(let h=0,i=-1;i<o;++h){i=o;for(let f of r)h<f.length&&(l[o++]=f[h])}return l},re=(e,t,s)=>{let n=e<<=s;for(let o=134217728;o>>=1;)n&o&&(n^=t*(o>>s));return n|e},pe=({size:e,K:t},s)=>{let n=(r,h,i,f)=>{for(;i-- >0;r+=e)t.fill(f,r,r+h)},o=(r,h,i)=>{for(let f=0;f++<3;i-=2)n(h*e+r-(i>>1)*(e+1),i,i,2|f)},l=2*((e-13)/(1+(s/7|0))/2+.75|0);if(s>1)for(let r=e-7;r>8;r-=l){for(let h=r;h>8;h-=l)o(r,h,5);r<e-7&&o(r,6,5)}if(s>6)for(let r=re(s,7973,12),h=1;h<7;++h)for(let i=12;i-- >9;r>>=1)t[h*e-i]=2|1&r;n(7,2,9,2),n(e-8,8,9,2);for(let r=0;r<e;++r)t[6*e+r]=3^1&r;o(3,3,7),o(e-4,3,7);for(let r=0;r<e;++r)for(let h=r;h<e;++h)t[h*e+r]=t[r*e+h];t[(e-8)*e+8]=3},ge=({size:e,K:t})=>{let s=[];for(let n=e-2,o=e,l=-1;n>=0;n-=2){for(n===5&&(n=4);o+=l,o!==-1&&o!==e;){let r=o*e+n;t[r+1]||s.push(r+1),t[r]||s.push(r)}l*=-1}return s},me=({K:e},t,s)=>t.forEach((n,o)=>e[n]=s[o>>3]>>(7&~o)&1),de=({size:e,K:t},s,n,o)=>{for(let r=0;r<e;++r)for(let h=0;h<e;++h){let i=r*e+h;t[i]^=!(s(h,r)||2&t[i])}let l=21522^re((1^o)<<3|n,1335,10);for(let r=0;r++<8;l>>=1)t[(r-(r<7))*e+8]=1&l,t[9*e-r]=1&l;for(let r=8;--r,l;l>>=1)t[8*e+r-(r<7)]=1&l,t[(e-r)*e+8]=1&l},we=({size:e,K:t},s=0,n=0)=>{for(let o=0;o<e;++o){for(let l=0;l<2;++l)for(let r,h=0,i=0,f=2;h<e;++h){let a=1&t[l?o*e+h:h*e+o];n+=a,i=(i>>1|2098176)&(3047517^a-1),2049&i&&(s+=40),a^f&&(r=0),f=a,s+=++r===5?3:r>5}if(o)for(let l=e+o,r=5*t[o-1]^t[o];l<e*e;l+=e){let h=5*t[l-1]^t[l];s+=3*!(1&(r|h)|4&(r^h)),r=h}}return s+10*(10*Math.abs(n/(e*e)-1)|0)},q=[],L=(e=A(1),i={})=>{var f=i,{minCorrectionLevel:t=0,maxCorrectionLevel:s=3,minVersion:n=1,maxVersion:o=40,mask:l,trailer:r=60433}=f,h=y(f,["minCorrectionLevel","maxCorrectionLevel","minVersion","maxVersion","mask","trailer"]);s<t&&A(3),o<n&&A(2),typeof e=="string"&&(e=ie.auto(e,h));for(let a=n,c=0;a<=o;++a){let p=q[a];p||(q[a]=p=M(4*a+17),pe(p,a),p.p=ge(p));let g=he(a,p.p.length>>3);if(8*g(t).t<c)continue;let d=fe();e(d,a),c=d.I;for(let u=s;u>=t;--u){let m=g(u);if(8*m.t<c)continue;for(d.I=c+11&-8;d.I<8*m.t;)d.push(r,16);let C=M(p.size,p.K);return me(C,p.p,ue(d.F,m)),(z[l]?[z[l]]:z).map((E,D)=>{let w=M(C.size,C.K);return de(w,E,l!=null?l:D,u),w.s=z[l]?0:we(w),w}).reduce((E,D)=>D.s<E.s?D:E)}}A(4)};L.with=(...e)=>(t,s)=>L(t,B({modes:[...te,...e]},s));window.LQR={generate:L,correction:G};})();
+</script>
 <script>
 (function(){
 'use strict';
@@ -394,7 +436,7 @@ var T = {
   unit:'款', clear:'✕ 看全部', searchDesc:'找到 {n} 款相关产品', noResult:'没有找到相关产品', noResultDesc:'没关系，直接问我，我帮你找 👇',
   pricePre:'会员价', rtPre:'零售价', totalRetail:'零售价合计', details:'查看详情', add:'+ 加入', added:'✓ 已加入', zoom:'🔍 大图',
   suitable:'👤 适合谁', benefits:'✅ 主要功效', ingredients:'🧪 主要成份', usage:'💊 怎么使用',
-  src:'参考来源：askthescientists.com（USANA 官方科学资讯网）', related:'💡 常一起搭配', tapZoom:'🔍 点击看大图', share:'🔗 分享', copied:'链接已复制 ✓', shareText:'USANA 健康产品目录：按你的需要，找到适合的营养品 👇',
+  src:'参考来源：askthescientists.com（USANA 官方科学资讯网）', related:'💡 常一起搭配', tapZoom:'🔍 点击看大图', share:'🔗 分享', copied:'链接已复制 ✓', shareText:'USANA 健康产品目录：按你的需要，找到适合的营养品 👇', shareTitle:'🔗 分享目录', shareProdTitle:'🔗 分享产品', qrCap:'当面分享：请朋友用手机相机扫一扫', shareSend:'📤 发送链接（WhatsApp\u00a0等）',
   waAsk:'WhatsApp 询问', addBar:'🛒 加入', addedBar:'✓ 已加入', fabCart:'我的选择', toastAdded:'已加入：',
   cart:'🛒 我的选择', cartSend:'发送给我（WhatsApp）', total:'会员价合计', cartEmpty:'还没有选择产品', cartEmptyDesc:'看到合适的，按「+ 加入」就可以了',
   cartNote:'发送后我会尽快回复你 😊', remove:'移除', switchCat:'换类别', lbHint:'点击任何地方关闭',
@@ -410,7 +452,7 @@ var T = {
   unit:'items', clear:'✕ Show all', searchDesc:'{n} matching products', noResult:'No matching products', noResultDesc:'No worries, ask me and I\u2019ll help you find the right one 👇',
   pricePre:'Member', rtPre:'Retail', totalRetail:'Total (retail price)', details:'Details', add:'+ Add', added:'✓ Added', zoom:'🔍 Zoom',
   suitable:'👤 Suitable for', benefits:'✅ Key benefits', ingredients:'🧪 Key ingredients', usage:'💊 How to use',
-  src:'Source: askthescientists.com (USANA\u2019s official science site)', related:'💡 Often paired with', tapZoom:'🔍 Tap to enlarge', share:'🔗 Share', copied:'Link copied ✓', shareText:'USANA Health Product Catalogue: find the right supplements for your needs 👇',
+  src:'Source: askthescientists.com (USANA\u2019s official science site)', related:'💡 Often paired with', tapZoom:'🔍 Tap to enlarge', share:'🔗 Share', copied:'Link copied ✓', shareText:'USANA Health Product Catalogue: find the right supplements for your needs 👇', shareTitle:'🔗 Share catalogue', shareProdTitle:'🔗 Share product', qrCap:'In person: ask your friend to scan this with their phone camera', shareSend:'📤 Send link (WhatsApp\u00a0etc.)',
   waAsk:'Ask on WhatsApp', addBar:'🛒 Add', addedBar:'✓ Added', fabCart:'My picks', toastAdded:'Added: ',
   cart:'🛒 My picks', cartSend:'Send to me on WhatsApp', total:'Total (member price)', cartEmpty:'Nothing selected yet', cartEmptyDesc:'Tap \u201c+ Add\u201d on any product you like',
   cartNote:'I\u2019ll reply as soon as I can 😊', remove:'Remove', switchCat:'Categories', lbHint:'Tap anywhere to close',
@@ -426,7 +468,7 @@ var T = {
   unit:'produk', clear:'✕ Semua', searchDesc:'{n} produk berkaitan', noResult:'Tiada produk berkaitan', noResultDesc:'Tak apa, tanya saya, saya bantu carikan 👇',
   pricePre:'Harga Ahli', rtPre:'Harga Runcit', totalRetail:'Jumlah (harga runcit)', details:'Butiran', add:'+ Tambah', added:'✓ Ditambah', zoom:'🔍 Besar',
   suitable:'👤 Sesuai untuk', benefits:'✅ Manfaat utama', ingredients:'🧪 Bahan utama', usage:'💊 Cara penggunaan',
-  src:'Sumber: askthescientists.com (laman sains rasmi USANA)', related:'💡 Sering digabungkan', tapZoom:'🔍 Tekan untuk besarkan', share:'🔗 Kongsi', copied:'Pautan disalin ✓', shareText:'Katalog Produk Kesihatan USANA: cari suplemen yang sesuai dengan keperluan anda 👇',
+  src:'Sumber: askthescientists.com (laman sains rasmi USANA)', related:'💡 Sering digabungkan', tapZoom:'🔍 Tekan untuk besarkan', share:'🔗 Kongsi', copied:'Pautan disalin ✓', shareText:'Katalog Produk Kesihatan USANA: cari suplemen yang sesuai dengan keperluan anda 👇', shareTitle:'🔗 Kongsi katalog', shareProdTitle:'🔗 Kongsi produk', qrCap:'Bersemuka: minta kawan imbas kod ini dengan kamera telefon', shareSend:'📤 Hantar pautan (WhatsApp\u00a0dll.)',
   waAsk:'Tanya di WhatsApp', addBar:'🛒 Tambah', addedBar:'✓ Ditambah', fabCart:'Pilihan saya', toastAdded:'Ditambah: ',
   cart:'🛒 Pilihan saya', cartSend:'Hantar kepada saya (WhatsApp)', total:'Jumlah (harga ahli)', cartEmpty:'Belum ada produk dipilih', cartEmptyDesc:'Tekan \u201c+ Tambah\u201d pada produk yang anda suka',
   cartNote:'Saya akan balas secepat mungkin 😊', remove:'Buang', switchCat:'Kategori', lbHint:'Tekan di mana-mana untuk tutup',
@@ -593,11 +635,12 @@ function applyLang(){
   renderNeeds(); render(); updateFab(false);
   if (cur && stack.indexOf('p') >= 0) fillSheet(cur);
   if (stack.indexOf('c') >= 0) renderCart();
+  if (stack.indexOf('q') >= 0) renderShare();
 }
 function setLang(l){ lang = l; try { localStorage.setItem('usana_lang', l); } catch (e) {} applyLang(); }
 
 /* ---------- Layers & back button ---------- */
-function layerEl(n){ return n === 'p' ? $('pLayer') : (n === 'c' ? $('cLayer') : $('lb')); }
+function layerEl(n){ return n === 'p' ? $('pLayer') : (n === 'c' ? $('cLayer') : (n === 'q' ? $('qLayer') : $('lb'))); }
 function showLayer(n){
   var te = $('toast'); if (te) te.classList.remove('show');
   layerEl(n).classList.add('open'); stack.push(n); gen++;
@@ -606,7 +649,7 @@ function showLayer(n){
 }
 function hideLayer(n){
   layerEl(n).classList.remove('open');
-  var s = n === 'p' ? $('pSheet') : (n === 'c' ? $('cSheet') : null);
+  var s = n === 'p' ? $('pSheet') : (n === 'c' ? $('cSheet') : (n === 'q' ? $('qSheet') : null));
   if (s){ s.style.transform = ''; s.style.transition = ''; }
   if (!stack.length) document.body.style.overflow = '';
 }
@@ -751,11 +794,31 @@ function shareLink(title, text, url){
   if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){ toast(t('copied')); }, function(){ prompt('', url); }); }
   else prompt('', url);
 }
-function sharePage(){ shareLink(t('docTitle'), t('shareText'), pageURL()); }
-function shareCur(){
-  if (!cur) return;
-  shareLink('USANA ' + cur.name, '', pageURL() + '#' + cur.id);
+function qrSVG(url){
+  var q;
+  try { q = window.LQR.generate(url, {minCorrectionLevel: window.LQR.correction.Q}); } catch (e) { return ''; }
+  var n = q.size, m = 4, w = n + 2 * m, d = '';
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.get(x, y)) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (-m) + ' ' + (-m) + ' ' + w + ' ' + w + '" shape-rendering="crispEdges" role="img" aria-label="QR">' +
+    '<rect x="' + (-m) + '" y="' + (-m) + '" width="' + w + '" height="' + w + '" fill="#fff"/><path d="' + d + '" fill="#0b1d45"/></svg>';
 }
+var shareFor = null;
+function shareData(){
+  var p = shareFor ? PM[shareFor] : null;
+  if (p) return {title: 'USANA ' + p.name, text: pname(p) + ' 👇', url: pageURL() + '#' + p.id, name: pname(p)};
+  return {title: t('docTitle'), text: t('shareText'), url: pageURL(), name: t('docTitle')};
+}
+function renderShare(){
+  var o = shareData();
+  $('qScroll').innerHTML = '<div class="cart-head"><h3>' + t(shareFor ? 'shareProdTitle' : 'shareTitle') + '</h3><button class="cart-close" data-act="back" aria-label="Close">✕</button></div>' +
+    '<div class="qr-box">' + qrSVG(o.url) + '</div>' +
+    '<p class="qr-cap">' + t('qrCap') + '</p><p class="qr-for">' + esc(o.name) + '</p>' +
+    '<button class="share-send" data-act="share-send">' + t('shareSend') + '</button>';
+}
+function openShare(id){ shareFor = id || null; renderShare(); $('qScroll').scrollTop = 0; showLayer('q'); }
+function sharePage(){ openShare(null); }
+function shareCur(){ if (cur) openShare(cur.id); }
+function shareSend(){ var o = shareData(); shareLink(o.title, o.text, o.url); }
 
 /* ---------- Minibar + scroll ---------- */
 function updateMinibar(){
@@ -830,6 +893,7 @@ document.addEventListener('click', function(e){
     case 'wa-search': openWA(query ? t('msgSearch', {q: query}) : t('msgGeneral')); break;
     case 'share': shareCur(); break;
     case 'share-page': sharePage(); break;
+    case 'share-send': shareSend(); break;
     case 'cart': renderCart(); showLayer('c'); break;
     case 'inc': changeQty(id, 1); break;
     case 'dec': changeQty(id, -1); break;
@@ -850,6 +914,7 @@ $('q').addEventListener('input', function(){
 $('q').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ this.blur(); if (query) toResults(); } });
 swipe($('pSheet'), $('pScroll'));
 swipe($('cSheet'), $('cScroll'));
+swipe($('qSheet'), $('qScroll'));
 
 /* ---------- Init ---------- */
 applyLang();
