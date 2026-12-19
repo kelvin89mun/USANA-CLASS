@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b2a63">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="USANA目录">
 <title>USANA 健康产品目录</title>
 <meta name="description" content="用科学守护您和家人的健康。按你的需要，找到适合的 USANA 营养品。">
 <meta property="og:title" content="USANA 健康产品目录">
@@ -41,6 +44,9 @@ img{display:block;max-width:100%}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand-name{font-weight:900;font-size:34px;letter-spacing:.5px;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.5)}
 .tagline{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.3px;padding:5px 12px;border-radius:14px;background:rgba(6,18,45,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.hero-mid{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.hero-mid .tagline{margin-top:0;min-width:0}
+.hero-share{flex-shrink:0;height:40px;padding:0 15px;border-radius:99px;background:rgba(6,18,45,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;font-weight:800;white-space:nowrap}
 .lang{display:flex;padding:3px;border-radius:99px;background:rgba(6,18,45,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);flex-shrink:0}
 .lang button{padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.88);white-space:nowrap}
 .lang button.on{background:#fff;color:var(--navy)}
@@ -249,7 +255,10 @@ footer{padding:22px 20px calc(110px + var(--safe-b));text-align:center;color:var
         <button data-act="lang" data-l="bm">BM</button>
       </div>
     </div>
-    <div class="tagline" data-i18n="tagline">用科学守护您和家人的健康</div>
+    <div class="hero-mid">
+      <div class="tagline" data-i18n="tagline">用科学守护您和家人的健康</div>
+      <button class="hero-share" data-act="share-page" data-i18n="share">🔗 分享</button>
+    </div>
     <label class="search" id="searchBox">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c869a" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜索：膝盖、胀气、容易累">
@@ -385,7 +394,7 @@ var T = {
   unit:'款', clear:'✕ 看全部', searchDesc:'找到 {n} 款相关产品', noResult:'没有找到相关产品', noResultDesc:'没关系，直接问我，我帮你找 👇',
   pricePre:'会员价', rtPre:'零售价', totalRetail:'零售价合计', details:'查看详情', add:'+ 加入', added:'✓ 已加入', zoom:'🔍 大图',
   suitable:'👤 适合谁', benefits:'✅ 主要功效', ingredients:'🧪 主要成份', usage:'💊 怎么使用',
-  src:'参考来源：askthescientists.com（USANA 官方科学资讯网）', related:'💡 常一起搭配', tapZoom:'🔍 点击看大图', share:'🔗 分享', copied:'链接已复制 ✓',
+  src:'参考来源：askthescientists.com（USANA 官方科学资讯网）', related:'💡 常一起搭配', tapZoom:'🔍 点击看大图', share:'🔗 分享', copied:'链接已复制 ✓', shareText:'USANA 健康产品目录：按你的需要，找到适合的营养品 👇',
   waAsk:'WhatsApp 询问', addBar:'🛒 加入', addedBar:'✓ 已加入', fabCart:'我的选择', toastAdded:'已加入：',
   cart:'🛒 我的选择', cartSend:'发送给我（WhatsApp）', total:'会员价合计', cartEmpty:'还没有选择产品', cartEmptyDesc:'看到合适的，按「+ 加入」就可以了',
   cartNote:'发送后我会尽快回复你 😊', remove:'移除', switchCat:'换类别', lbHint:'点击任何地方关闭',
@@ -401,7 +410,7 @@ var T = {
   unit:'items', clear:'✕ Show all', searchDesc:'{n} matching products', noResult:'No matching products', noResultDesc:'No worries, ask me and I\u2019ll help you find the right one 👇',
   pricePre:'Member', rtPre:'Retail', totalRetail:'Total (retail price)', details:'Details', add:'+ Add', added:'✓ Added', zoom:'🔍 Zoom',
   suitable:'👤 Suitable for', benefits:'✅ Key benefits', ingredients:'🧪 Key ingredients', usage:'💊 How to use',
-  src:'Source: askthescientists.com (USANA\u2019s official science site)', related:'💡 Often paired with', tapZoom:'🔍 Tap to enlarge', share:'🔗 Share', copied:'Link copied ✓',
+  src:'Source: askthescientists.com (USANA\u2019s official science site)', related:'💡 Often paired with', tapZoom:'🔍 Tap to enlarge', share:'🔗 Share', copied:'Link copied ✓', shareText:'USANA Health Product Catalogue: find the right supplements for your needs 👇',
   waAsk:'Ask on WhatsApp', addBar:'🛒 Add', addedBar:'✓ Added', fabCart:'My picks', toastAdded:'Added: ',
   cart:'🛒 My picks', cartSend:'Send to me on WhatsApp', total:'Total (member price)', cartEmpty:'Nothing selected yet', cartEmptyDesc:'Tap \u201c+ Add\u201d on any product you like',
   cartNote:'I\u2019ll reply as soon as I can 😊', remove:'Remove', switchCat:'Categories', lbHint:'Tap anywhere to close',
@@ -417,7 +426,7 @@ var T = {
   unit:'produk', clear:'✕ Semua', searchDesc:'{n} produk berkaitan', noResult:'Tiada produk berkaitan', noResultDesc:'Tak apa, tanya saya, saya bantu carikan 👇',
   pricePre:'Harga Ahli', rtPre:'Harga Runcit', totalRetail:'Jumlah (harga runcit)', details:'Butiran', add:'+ Tambah', added:'✓ Ditambah', zoom:'🔍 Besar',
   suitable:'👤 Sesuai untuk', benefits:'✅ Manfaat utama', ingredients:'🧪 Bahan utama', usage:'💊 Cara penggunaan',
-  src:'Sumber: askthescientists.com (laman sains rasmi USANA)', related:'💡 Sering digabungkan', tapZoom:'🔍 Tekan untuk besarkan', share:'🔗 Kongsi', copied:'Pautan disalin ✓',
+  src:'Sumber: askthescientists.com (laman sains rasmi USANA)', related:'💡 Sering digabungkan', tapZoom:'🔍 Tekan untuk besarkan', share:'🔗 Kongsi', copied:'Pautan disalin ✓', shareText:'Katalog Produk Kesihatan USANA: cari suplemen yang sesuai dengan keperluan anda 👇',
   waAsk:'Tanya di WhatsApp', addBar:'🛒 Tambah', addedBar:'✓ Ditambah', fabCart:'Pilihan saya', toastAdded:'Ditambah: ',
   cart:'🛒 Pilihan saya', cartSend:'Hantar kepada saya (WhatsApp)', total:'Jumlah (harga ahli)', cartEmpty:'Belum ada produk dipilih', cartEmptyDesc:'Tekan \u201c+ Tambah\u201d pada produk yang anda suka',
   cartNote:'Saya akan balas secepat mungkin 😊', remove:'Buang', switchCat:'Kategori', lbHint:'Tekan di mana-mana untuk tutup',
@@ -732,12 +741,20 @@ function sendCart(){
 }
 
 /* ---------- Share ---------- */
+function pageURL(){
+  var base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://kelvin89mun.github.io/USANA-CLASS/';
+  return base + (WA ? '?wa=' + WA : '');
+}
+function shareLink(title, text, url){
+  if (navigator.share){ navigator.share(text ? {title: title, text: text, url: url} : {title: title, url: url}).catch(function(){}); return; }
+  var full = text ? text + '\n' + url : url;
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){ toast(t('copied')); }, function(){ prompt('', url); }); }
+  else prompt('', url);
+}
+function sharePage(){ shareLink(t('docTitle'), t('shareText'), pageURL()); }
 function shareCur(){
   if (!cur) return;
-  var url = location.origin + location.pathname + location.search + '#' + cur.id;
-  if (navigator.share){ navigator.share({title: 'USANA ' + cur.name, url: url}).catch(function(){}); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ toast(t('copied')); }, function(){ prompt('', url); }); }
-  else prompt('', url);
+  shareLink('USANA ' + cur.name, '', pageURL() + '#' + cur.id);
 }
 
 /* ---------- Minibar + scroll ---------- */
@@ -812,6 +829,7 @@ document.addEventListener('click', function(e){
     case 'wa-general': openWA(t('msgGeneral')); break;
     case 'wa-search': openWA(query ? t('msgSearch', {q: query}) : t('msgGeneral')); break;
     case 'share': shareCur(); break;
+    case 'share-page': sharePage(); break;
     case 'cart': renderCart(); showLayer('c'); break;
     case 'inc': changeQty(id, 1); break;
     case 'dec': changeQty(id, -1); break;
